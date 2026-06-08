@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Page</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/4c729db828.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#020617;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#38bdf8;
+      border-radius:20px;
+    }
+
+    .background{
+      position:fixed;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      z-index:-1;
+      top:0;
+      left:0;
+    }
+
+    .background span{
+      position:absolute;
+      display:block;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:rgba(56,189,248,0.15);
+      bottom:-150px;
+      animation:animate 20s linear infinite;
+    }
+
+    .background span:nth-child(1){left:10%; width:80px; height:80px; animation-duration:15s;}
+    .background span:nth-child(2){left:25%; width:35px; height:35px; animation-duration:10s;}
+    .background span:nth-child(3){left:40%; width:60px; height:60px; animation-duration:18s;}
+    .background span:nth-child(4){left:60%; width:100px; height:100px; animation-duration:22s;}
+    .background span:nth-child(5){left:75%; width:40px; height:40px; animation-duration:12s;}
+    .background span:nth-child(6){left:90%; width:70px; height:70px; animation-duration:20s;}
+
+    @keyframes animate{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-1200px) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(2,6,23,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:30px;
+      font-weight:500;
+      transition:0.4s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .services{
+      padding:140px 10% 100px;
+      min-height:100vh;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+      animation:fadeDown 1s ease;
+    }
+
+    .section-title h4{
+      color:#38bdf8;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .section-title h1{
+      font-size:55px;
+    }
+
+    .section-title h1 span{
+      color:#38bdf8;
+    }
+
+    .services-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px;
+    }
+
+    .service-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:30px;
+      padding:40px 30px;
+      transition:0.5s;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+      animation:fadeUp 1s ease;
+    }
+
+    .service-card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:0;
+      left:0;
+      bottom:0;
+      background:linear-gradient(180deg,transparent,#38bdf8);
+      opacity:0.1;
+      transition:0.5s;
+    }
+
+    .service-card:hover::before{
+      height:100%;
+    }
+
+    .service-card:hover{
+      transform:translateY(-15px);
+      border-color:#38bdf8;
+      box-shadow:0 0 30px rgba(56,189,248,0.3);
+    }
+
+    .icon{
+      width:80px;
+      height:80px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#38bdf8,#2563eb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:35px;
+      margin-bottom:25px;
+      box-shadow:0 0 20px rgba(56,189,248,0.5);
+    }
+
+    .service-card h2{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .service-card p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .service-features{
+      margin-bottom:25px;
+    }
+
+    .service-features li{
+      list-style:none;
+      margin-bottom:12px;
+      color:#94a3b8;
+    }
+
+    .service-features li i{
+      color:#38bdf8;
+      margin-right:10px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#38bdf8;
+      color:#020617;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(56,189,248,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 30px rgba(56,189,248,0.8);
+    }
+
+    .bottom-section{
+      margin-top:90px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .stats-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .stats-card:hover{
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+      box-shadow:0 0 25px rgba(56,189,248,0.3);
+    }
+
+    .stats-card h1{
+      font-size:45px;
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .stats-card p{
+      color:#cbd5e1;
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      background:#01040f;
+      color:#94a3b8;
+      margin-top:80px;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-50px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(80px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:991px){
+
+      nav{
+        display:none;
+      }
+
+      .section-title h1{
+        font-size:42px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .section-title h1{
+        font-size:34px;
+      }
+
+      .service-card{
+        padding:30px 20px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header>
+    <div class="logo">Portfolio.</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="services">
+
+    <div class="section-title">
+      <h4>What I Do</h4>
+      <h1>My <span>Services</span></h1>
+    </div>
+
+    <div class="services-container">
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <h2>Web Development</h2>
+
+        <p>
+          I create responsive and modern websites with clean code, smooth animations and fast performance.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Responsive Design</li>
+          <li><i class="fa-solid fa-check"></i> Modern UI</li>
+          <li><i class="fa-solid fa-check"></i> Clean Code</li>
+          <li><i class="fa-solid fa-check"></i> Fast Loading</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+
+        <h2>UI/UX Design</h2>
+
+        <p>
+          Beautiful and user-friendly interface designs with creative layouts and modern user experiences.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Creative Design</li>
+          <li><i class="fa-solid fa-check"></i> Smooth Animation</li>
+          <li><i class="fa-solid fa-check"></i> User Friendly</li>
+          <li><i class="fa-solid fa-check"></i> Mobile Responsive</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <h2>Portfolio Websites</h2>
+
+        <p>
+          Stylish portfolio websites for students, freelancers and developers to showcase their skills.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Personal Branding</li>
+          <li><i class="fa-solid fa-check"></i> Animated Sections</li>
+          <li><i class="fa-solid fa-check"></i> Project Showcase</li>
+          <li><i class="fa-solid fa-check"></i> Modern Layout</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+
+        <h2>Responsive Design</h2>
+
+        <p>
+          Websites that work perfectly on desktop, tablet and mobile devices with smooth responsiveness.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Mobile Friendly</li>
+          <li><i class="fa-solid fa-check"></i> Tablet Support</li>
+          <li><i class="fa-solid fa-check"></i> Cross Browser</li>
+          <li><i class="fa-solid fa-check"></i> Flexible Layout</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-bullhorn"></i>
+        </div>
+
+        <h2>Digital Branding</h2>
+
+        <p>
+          Helping brands and individuals build a strong online presence with attractive digital experiences.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Brand Identity</li>
+          <li><i class="fa-solid fa-check"></i> Modern Design</li>
+          <li><i class="fa-solid fa-check"></i> Creative Ideas</li>
+          <li><i class="fa-solid fa-check"></i> Online Presence</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="icon">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+
+        <h2>Performance Optimization</h2>
+
+        <p>
+          Improving website speed, performance and user experience for better engagement and results.
+        </p>
+
+        <ul class="service-features">
+          <li><i class="fa-solid fa-check"></i> Speed Optimization</li>
+          <li><i class="fa-solid fa-check"></i> SEO Friendly</li>
+          <li><i class="fa-solid fa-check"></i> Better UX</li>
+          <li><i class="fa-solid fa-check"></i> Modern Performance</li>
+        </ul>
+
+        <a href="#" class="btn">Read More</a>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-section">
+
+      <div class="stats-card">
+        <h1>20+</h1>
+        <p>Projects Completed</p>
+      </div>
+
+      <div class="stats-card">
+        <h1>10+</h1>
+        <p>Happy Clients</p>
+      </div>
+
+      <div class="stats-card">
+        <h1>100%</h1>
+        <p>Creative Designs</p>
+      </div>
+
+      <div class="stats-card">
+        <h1>24/7</h1>
+        <p>Support Available</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 Dhruv Mistry | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

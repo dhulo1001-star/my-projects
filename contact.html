@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+ <html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Page</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/4c729db828.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#020617; 
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#38bdf8;
+      border-radius:20px;
+    }
+
+    .background{
+      position:fixed;
+      width:100%;
+      height:100vh;
+      top:0;
+      left:0;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .background span{
+      position:absolute;
+      display:block;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:rgba(56,189,248,0.15);
+      animation:animate 20s linear infinite;
+      bottom:-150px;
+    }
+
+    .background span:nth-child(1){left:10%; width:70px; height:70px; animation-duration:15s;}
+    .background span:nth-child(2){left:25%; width:35px; height:35px; animation-duration:10s;}
+    .background span:nth-child(3){left:40%; width:90px; height:90px; animation-duration:20s;}
+    .background span:nth-child(4){left:60%; width:50px; height:50px; animation-duration:12s;}
+    .background span:nth-child(5){left:75%; width:100px; height:100px; animation-duration:25s;}
+    .background span:nth-child(6){left:90%; width:40px; height:40px; animation-duration:14s;}
+
+    @keyframes animate{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-1200px) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(2,6,23,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:30px;
+      font-weight:500;
+      transition:0.4s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .contact{
+      padding:140px 10% 100px;
+      min-height:100vh;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+      animation:fadeDown 1s ease;
+    }
+
+    .section-title h4{
+      color:#38bdf8;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .section-title h1{
+      font-size:55px;
+    }
+
+    .section-title h1 span{
+      color:#38bdf8;
+    }
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+      align-items:start;
+    }
+
+    .contact-info,
+    .contact-form{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:30px;
+      padding:40px;
+      backdrop-filter:blur(10px);
+      transition:0.5s;
+      animation:fadeUp 1s ease;
+    }
+
+    .contact-info:hover,
+    .contact-form:hover{
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+      box-shadow:0 0 30px rgba(56,189,248,0.3);
+    }
+
+    .contact-info h2,
+    .contact-form h2{
+      font-size:35px;
+      margin-bottom:20px;
+    }
+
+    .contact-info p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .info-box{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      margin-bottom:25px;
+      padding:20px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.03);
+      transition:0.4s;
+    }
+
+    .info-box:hover{
+      background:rgba(56,189,248,0.08);
+      transform:translateX(10px);
+    }
+
+    .info-icon{
+      width:60px;
+      height:60px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#38bdf8,#2563eb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      box-shadow:0 0 20px rgba(56,189,248,0.4);
+    }
+
+    .info-text h4{
+      margin-bottom:5px;
+      font-size:20px;
+    }
+
+    .info-text p{
+      margin:0;
+      color:#94a3b8;
+      font-size:15px;
+    }
+
+    .socials{
+      margin-top:35px;
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      border:2px solid #38bdf8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#38bdf8;
+      text-decoration:none;
+      font-size:20px;
+      transition:0.4s;
+    }
+
+    .socials a:hover{
+      background:#38bdf8;
+      color:#020617;
+      transform:translateY(-8px);
+      box-shadow:0 0 20px #38bdf8;
+    }
+
+    .input-box{
+      margin-bottom:25px;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:18px 20px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:rgba(255,255,255,0.05);
+      color:white;
+      border:1px solid rgba(255,255,255,0.1);
+      font-size:16px;
+      transition:0.4s;
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus{
+      border-color:#38bdf8;
+      box-shadow:0 0 15px rgba(56,189,248,0.3);
+    }
+
+    .input-box textarea{
+      resize:none;
+      height:180px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:#38bdf8;
+      color:#020617;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(56,189,248,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 30px rgba(56,189,248,0.8);
+    }
+
+    .bottom-cards{
+      margin-top:80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:25px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+      box-shadow:0 0 25px rgba(56,189,248,0.3);
+    }
+
+    .card i{
+      font-size:35px;
+      color:#38bdf8;
+      margin-bottom:20px;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+    }
+
+    footer{
+      margin-top:80px;
+      padding:30px;
+      text-align:center;
+      background:#01040f;
+      color:#94a3b8;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-50px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(80px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:991px){
+
+      nav{
+        display:none;
+      }
+
+      .section-title h1{
+        font-size:42px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .section-title h1{
+        font-size:34px;
+      }
+
+      .contact-info,
+      .contact-form{
+        padding:30px 20px;
+      }
+
+      .contact-info h2,
+      .contact-form h2{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header>
+    <div class="logo">Portfolio.</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="contact">
+
+    <div class="section-title">
+      <h4>Get In Touch</h4>
+      <h1>Contact <span>Me</span></h1>
+    </div>
+
+    <div class="contact-container">
+
+      <div class="contact-info">
+
+        <h2>Let's Talk</h2>
+
+        <p>
+          Feel free to contact me for web development projects, portfolio websites,
+          UI/UX design or any creative work. I am always ready to work on exciting projects.
+        </p>
+
+        <div class="info-box">
+          <div class="info-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div class="info-text">
+            <h4>Email</h4>
+            <p>mistrydhruv471@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+
+          <div class="info-text">
+            <h4>Phone</h4>
+            <p>+91 9409912101</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="info-text">
+            <h4>Location</h4>
+            <p>Ahmedabad, Gujarat, India</p>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a href="https://github.com/dhulo1001-star"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/dhruv-mistry-96a567201/"><i class="fab fa-linkedin-in"></i></a>
+         
+        </div>
+
+      </div>
+
+      <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        <form id="contactForm">
+
+          <div class="input-box">
+            <input type="text" placeholder="Your Name" required>
+          </div>
+
+          <div class="input-box">
+            <input type="email" placeholder="Your Email" required>
+          </div>
+
+          <div class="input-box">
+            <input type="text" placeholder="Subject" required>
+          </div>
+
+          <div class="input-box">
+            <textarea placeholder="Write Your Message..."></textarea>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-cards">
+
+      <div class="card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Modern responsive websites with clean UI.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-palette"></i>
+        <h3>UI/UX Design</h3>
+        <p>Creative and modern interface designs.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Portfolio Design</h3>
+        <p>Professional portfolio websites for developers.</p>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-rocket"></i>
+        <h3>Fast Performance</h3>
+        <p>Optimized websites with smooth animations.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 Dhruv Mistry | All Rights Reserved</p>
+  </footer>
+
+</body>
+
+<script>
+
+document
+.getElementById("contactForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+        name: document.querySelector('input[placeholder="Your Name"]').value,
+        email: document.querySelector('input[placeholder="Your Email"]').value,
+        subject: document.querySelector('input[placeholder="Subject"]').value,
+        message: document.querySelector('textarea').value
+    };
+
+    const response = await fetch("http://localhost:5000/contact",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(data)
+
+    });
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    document.getElementById("contactForm").reset();
+   
+
+});
+
+
+
+async function loadMessages() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/messages"
+        );
+
+        const data = await response.json();
+
+        const table = document.getElementById("messageTable");
+
+        table.innerHTML = "";
+
+        data.forEach((msg, index) => {
+
+            table.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.subject}</td>
+                    <td>${msg.message}</td>
+                </tr>
+            `;
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+}
+
+loadMessages();
+
+</script>
+</html>

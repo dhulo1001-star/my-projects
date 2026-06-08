@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Page</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/4c729db828.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#020617;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#38bdf8;
+      border-radius:20px;
+    }
+
+    .background{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .background span{
+      position:absolute;
+      display:block;
+      width:20px;
+      height:20px;
+      background:rgba(56,189,248,0.15);
+      border-radius:50%;
+      animation:animate 20s linear infinite;
+      bottom:-150px;
+    }
+
+    .background span:nth-child(1){left:10%; width:70px; height:70px; animation-duration:15s;}
+    .background span:nth-child(2){left:25%; width:35px; height:35px; animation-duration:10s;}
+    .background span:nth-child(3){left:40%; width:90px; height:90px; animation-duration:20s;}
+    .background span:nth-child(4){left:60%; width:50px; height:50px; animation-duration:12s;}
+    .background span:nth-child(5){left:75%; width:110px; height:110px; animation-duration:25s;}
+    .background span:nth-child(6){left:90%; width:40px; height:40px; animation-duration:14s;}
+
+    @keyframes animate{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-1200px) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(2,6,23,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:30px;
+      font-weight:500;
+      transition:0.4s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .projects{
+      padding:140px 10% 100px;
+      min-height:100vh;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+      animation:fadeDown 1s ease;
+    }
+
+    .section-title h4{
+      color:#38bdf8;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .section-title h1{
+      font-size:55px;
+    }
+
+    .section-title h1 span{
+      color:#38bdf8;
+    }
+
+    .project-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .project-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:30px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.5s;
+      backdrop-filter:blur(10px);
+      animation:fadeUp 1s ease;
+    }
+
+    .project-card:hover{
+      transform:translateY(-15px);
+      border-color:#38bdf8;
+      box-shadow:0 0 30px rgba(56,189,248,0.3);
+    }
+
+    .project-image{
+      width:100%;
+      height:240px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .project-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .project-card:hover .project-image img{
+      transform:scale(1.1);
+    }
+
+    .project-overlay{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(to top,rgba(2,6,23,0.95),rgba(2,6,23,0.3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0;
+      transition:0.5s;
+    }
+
+    .project-card:hover .project-overlay{
+      opacity:1;
+    }
+
+    .project-overlay a{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#38bdf8;
+      color:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      font-size:22px;
+      transition:0.4s;
+    }
+
+    .project-overlay a:hover{
+      transform:scale(1.1);
+    }
+
+    .project-content{
+      padding:30px;
+    }
+
+    .project-content h2{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .project-content p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:25px;
+    }
+
+    .tags span{
+      padding:8px 16px;
+      border-radius:30px;
+      background:rgba(56,189,248,0.15);
+      color:#38bdf8;
+      font-size:14px;
+      border:1px solid rgba(56,189,248,0.3);
+    }
+
+    .btn-group{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 25px;
+      border-radius:50px;
+      background:#38bdf8;
+      color:#020617;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(56,189,248,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 30px rgba(56,189,248,0.8);
+    }
+
+    .outline{
+      background:transparent;
+      border:2px solid #38bdf8;
+      color:#38bdf8;
+    }
+
+    .bottom-stats{
+      margin-top:90px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .stat-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:25px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .stat-card:hover{
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+      box-shadow:0 0 25px rgba(56,189,248,0.3);
+    }
+
+    .stat-card h1{
+      font-size:45px;
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .stat-card p{
+      color:#cbd5e1;
+    }
+
+    footer{
+      margin-top:80px;
+      padding:30px;
+      text-align:center;
+      background:#01040f;
+      color:#94a3b8;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-50px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(80px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:991px){
+
+      nav{
+        display:none;
+      }
+
+      .section-title h1{
+        font-size:42px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .section-title h1{
+        font-size:34px;
+      }
+
+      .project-content h2{
+        font-size:24px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header>
+    <div class="logo">Portfolio.</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="project.htmls">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="projects">
+
+    <div class="section-title">
+      <h4>My Recent Work</h4>
+      <h1>Latest <span>Projects</span></h1>
+    </div>
+
+    <div class="project-container">
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>E-Commerce Website</h2>
+
+          <p>
+            Modern online shopping website with responsive UI, animated effects and user-friendly design.
+          </p>
+
+          <div class="tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>Portfolio Website</h2>
+
+          <p>
+            Fully animated personal portfolio website with modern UI and responsive design.
+          </p>
+
+          <div class="tags">
+            <span>Frontend</span>
+            <span>Animation</span>
+            <span>Responsive</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>Dashboard UI</h2>
+
+          <p>
+            Interactive admin dashboard with charts, analytics cards and clean interface design.
+          </p>
+
+          <div class="tags">
+            <span>Dashboard</span>
+            <span>UI Design</span>
+            <span>Analytics</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>Landing Page</h2>
+
+          <p>
+            Stylish business landing page with animations, gradients and smooth hover effects.
+          </p>
+
+          <div class="tags">
+            <span>Landing Page</span>
+            <span>UI/UX</span>
+            <span>Creative</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>Agency Website</h2>
+
+          <p>
+            Creative digital agency website with modern layout and smooth user experience.
+          </p>
+
+          <div class="tags">
+            <span>Agency</span>
+            <span>Modern UI</span>
+            <span>Responsive</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="project">
+
+          <div class="project-overlay">
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h2>Blog Website</h2>
+
+          <p>
+            Responsive blogging platform with elegant design, modern typography and smooth layout.
+          </p>
+
+          <div class="tags">
+            <span>Blog</span>
+            <span>Responsive</span>
+            <span>Creative</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn outline">Source Code</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-stats">
+
+      <div class="stat-card">
+        <h1>25+</h1>
+        <p>Projects Completed</p>
+      </div>
+
+      <div class="stat-card">
+        <h1>15+</h1>
+        <p>Happy Clients</p>
+      </div>
+
+      <div class="stat-card">
+        <h1>5+</h1>
+        <p>Technologies Used</p>
+      </div>
+
+      <div class="stat-card">
+        <h1>100%</h1>
+        <p>Responsive Projects</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 Dhruv Mistry | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
